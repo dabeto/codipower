@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CODI Power y Enchufe: cargadores para vehículos eléctricos en copropiedades y empresas. Tres modelos de negocio y calculadora de kWh y ahorro.">
+<meta property="og:title" content="CODI Power · Cargadores para vehículos eléctricos">
+<meta property="og:description" content="Tres modelos para tener cargadores en su copropiedad o empresa, con calculadora de kWh, ingresos y ahorro.">
+<meta property="og:image" content="logo-codipower.png">
+<link rel="icon" href="logo-codipower.png">
+<title>CODI Power Carga Eléctrica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1524);--soft:light-dark(#f4f0fb,#141d33);--panel:light-dark(#ffffff,#18223b);--pu:light-dark(#682cbb,#b48cf5);--navy:#15213a;--lime:#d0f05b;
+--ink:light-dark(#15213a,#eef0f7);--dim:light-dark(#545c72,#a3aac0);--line:light-dark(#e2dcef,#2a3654);
+--g:light-dark(#3aa557,#5fcf7a);--g2:light-dark(#22743a,#8fe3a4);--y:light-dark(#b5d62e,#d0f05b);--red:light-dark(#b3261e,#f28b82);
+--s1:light-dark(#3aa557,#5fcf7a);--s2:light-dark(#682cbb,#9b6be8);--s3:light-dark(#b5d62e,#d0f05b);--s4:light-dark(#a3aac0,#4d5878)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand .lg{background:#fff;border-radius:16px;padding:10px 16px;display:inline-flex;box-shadow:0 1px 0 var(--line)}
+.brand .lg img{display:block;height:58px;width:auto}
+.ally{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--dim);background:#fff;border:1px solid #e2dcef;border-radius:14px;padding:8px 12px}
+.ally img{display:block;height:30px;width:auto}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:.5em}
+h3{font-size:20px;font-weight:700}
+p{margin:.4em 0 0;max-width:68ch}
+.top{background:var(--soft);padding-bottom:0}
+.lede{color:var(--dim);font-size:17px}
+.bolt{color:var(--y)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.models{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.models button{flex:1 1 9em;font:600 15px Inter,sans-serif;padding:11px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.models button[aria-pressed=true]{background:var(--pu);border-color:var(--pu);color:#fff}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.f label{font-size:15px}
+.f small{grid-column:1/-1;color:var(--dim);font-size:13px}
+.f input{width:9.5em;font:500 16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
+.f input:focus{outline:2px solid var(--pu);outline-offset:1px}
+.f[hidden]{display:none}
+.res{display:flex;flex-direction:column;gap:16px}
+@media(min-width:900px){.res{position:sticky;top:12px;align-self:start}}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.big div{border-top:3px solid var(--g);padding-top:8px}
+.big div.y{border-color:var(--y)}
+.big b{display:block;font:700 clamp(24px,3vw,34px)/1.1 Poppins,sans-serif;white-space:nowrap}
+.big span{color:var(--dim);font-size:14px}
+.bar{display:flex;height:46px;border-radius:8px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%;transition:width .35s ease}
+.legend{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;font-size:14px;align-items:center}
+.legend .sw{width:14px;height:14px;border-radius:3px}
+.legend .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g)}
+.warn{color:var(--red);font-size:14px}
+.note{color:var(--dim);font-size:13px}
+.verdict{font:600 18px/1.35 Poppins,sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-family:Poppins,sans-serif;font-size:16px}
+td.c{text-align:center}
+.who{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.who.n{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--g2)}
+.who.p{background:color-mix(in srgb,var(--y) 28%,transparent);color:var(--ink)}
+.who.r{background:color-mix(in srgb,var(--s4) 30%,transparent);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:16px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.card h3{margin-bottom:6px}
+.card ul{margin:.6em 0 0;padding-left:1.1em}
+.card li{margin:.25em 0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:0;margin-top:20px;counter-reset:s}
+.st{position:relative;padding:16px 18px 16px 0}
+.st svg{width:56px;height:56px;display:block;margin-bottom:8px}
+.st b{display:block;font-family:Poppins,sans-serif;font-size:18px}
+.st p{font-size:15px;color:var(--dim)}
+.soft{background:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta a{background:var(--pu);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px}
+footer{color:var(--dim);font-size:13px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.who{font-size:12px;padding:2px 6px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+</head>
+<body>
+<header class="band top">
+  <div class="in">
+    <div class="brand"><span class="lg"><img src="logo-codipower.png" alt="CODI Power" width="141" height="74"></span><span class="ally">En alianza con <img src="logo-enchufe.png" alt="Enchufe" width="113" height="31"></span></div>
+    <h1>Cargadores para vehículos eléctricos en su copropiedad o empresa</h1>
+    <p class="lede">Con nuestro aliado Enchufe instalamos y operamos cargadores para vehículos eléctricos en copropiedades y empresas. Elija un modelo y vea cuánto se carga, quién paga qué y cuánto ahorra cada conductor.</p>
+
+    <section class="calc" aria-label="Calculadora">
+      <form class="box" id="form" onsubmit="return false">
+        <div class="models" role="group" aria-label="Modelo de negocio">
+          <button type="button" data-m="1" aria-pressed="true">1 · Todo incluido</button>
+          <button type="button" data-m="2" aria-pressed="false">2 · Cargador propio</button>
+          <button type="button" data-m="3" aria-pressed="false">3 · Cargador privado</button>
+        </div>
+        <div class="f"><label for="veh">Vehículos eléctricos que cargan</label><input id="veh" type="number" min="0" step="1" value="12"></div>
+        <div class="f"><label for="km">Km al mes por vehículo</label><input id="km" type="number" min="0" step="50" value="1200"></div>
+        <div class="f"><label for="cons">Consumo (kWh cada 100 km)</label><input id="cons" type="number" min="5" step="0.5" value="16"><small>Un carro eléctrico típico gasta entre 14 y 20 kWh cada 100 km.</small></div>
+        <div class="f" data-for="12"><label for="n">Cargadores en la copropiedad</label><input id="n" type="number" min="1" step="1" value="2"><small>Cargador AC de 7 kW: unas 8 horas útiles al día ≈ 1.680 kWh al mes.</small></div>
+        <div class="f"><label for="tar">Tarifa de energía de la zona común (COP/kWh)</label><input id="tar" type="number" min="0" step="10" value="1000"><small>Lo que cobra el operador de red; sale en la factura de energía de la copropiedad.</small></div>
+        <div class="f" data-for="12"><label for="pre">Precio al conductor (COP/kWh)</label><input id="pre" type="number" min="0" step="10" value="1600"></div>
+        <div class="f" data-for="1"><label for="part">Participación para la copropiedad (% de la venta)</label><input id="part" type="number" min="0" max="100" step="1" value="10"><small>Se suma al reembolso de la energía.</small></div>
+        <div class="f" data-for="2"><label for="inv">Proyecto con el primer cargador (COP)</label><input id="inv" type="number" min="0" step="100000" value="17200000"><small>Equipo, estudio, diseño, obra eléctrica, submedidor, conectividad y pruebas. Bogotá, antes de IVA.</small></div>
+        <div class="f" data-for="2"><label for="inv2">Cada cargador adicional (COP)</label><input id="inv2" type="number" min="0" step="100000" value="10100000"></div>
+        <div class="f" data-for="2"><label for="fee">Operación CODI Power + Enchufe (% de la venta)</label><input id="fee" type="number" min="0" max="100" step="1" value="20"><small>Software, conectividad, pasarela de pagos y soporte.</small></div>
+        <div class="f" data-for="3"><label for="invr">Cargador privado instalado (COP)</label><input id="invr" type="number" min="0" step="100000" value="17200000"><small>Menos si la copropiedad ya tiene tablero y estudio de un proyecto anterior.</small></div>
+        <div class="f" data-for="3"><label for="feer">Medición y cobro (COP al mes por cargador)</label><input id="feer" type="number" min="0" step="1000" value="60000"></div>
+        <div class="f"><label for="gal">Galón de gasolina (COP)</label><input id="gal" type="number" min="0" step="100" value="16000"></div>
+        <div class="f"><label for="kmg">Rendimiento de un carro a gasolina (km/galón)</label><input id="kmg" type="number" min="1" step="1" value="40"></div>
+        <p class="note">Valores de ejemplo, todos editables. La cotización final depende de la visita técnica.</p>
+      </form>
+
+      <div class="box res" aria-live="polite">
+        <div>
+          <h3 id="rtitle">Un mes en la copropiedad</h3>
+          <p class="note" id="rsub"></p>
+        </div>
+        <div class="big" id="big"></div>
+        <div>
+          <div class="bar" id="bar"></div>
+          <div class="legend" id="legend" style="margin-top:12px"></div>
+        </div>
+        <div id="cap"></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </section>
+  </div>
+</header>
+
+<section class="band">
+  <div class="in">
+    <h2>Tres modelos, una sola operación</h2>
+    <p>La diferencia está en quién pone el equipo y quién se queda con el ingreso. En los tres, CODI Power y Enchufe se encargan de que el cargador funcione y de que cada kWh quede medido y cobrado.</p>
+    <div class="scroll" style="margin-top:18px">
+      <table>
+        <thead><tr><th>Qué se necesita</th><th>1 · Todo incluido</th><th>2 · Cargador propio</th><th>3 · Cargador privado</th></tr></thead>
+        <tbody id="matrix"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px"><span class="who n">CODI Power</span> CODI Power + Enchufe · <span class="who p">Copropiedad</span> copropiedad o empresa · <span class="who r">Residente</span> dueño del vehículo</p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>1 · Todo incluido</h3>
+        <p>CODI Power con Enchufe pone absolutamente todo: cargador, conectividad, software, pasarela de pagos, instalación eléctrica y operación. La copropiedad solo pone el sitio y permite la conexión eléctrica y de internet.</p>
+        <ul><li>Inversión de la copropiedad: $0.</li><li>Devolvemos cada mes el consumo eléctrico de la zona común: si se cargaron 1.800 kWh, pagamos 1.800 kWh.</li><li>El conductor paga por kWh desde la app.</li></ul>
+      </article>
+      <article class="card">
+        <h3>2 · Cargador propio</h3>
+        <p>La copropiedad o empresa compra los cargadores y se queda con la venta de energía. Nosotros instalamos, conectamos y operamos a cambio de un porcentaje de la venta.</p>
+        <ul><li>La venta de los kWh es ingreso de la copropiedad.</li><li>La inversión se recupera con el margen entre la tarifa y el precio al conductor.</li></ul>
+      </article>
+      <article class="card">
+        <h3>3 · Cargador privado</h3>
+        <p>El residente instala un cargador en su propio parqueadero, conectado a la red de la copropiedad con un medidor chismoso.</p>
+        <ul><li>Paga la energía al costo, más una tarifa fija de medición.</li><li>El consumo llega a su cuenta de administración en CODI, sin cobros manuales.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="in">
+    <h2>Cómo funciona el modelo todo incluido</h2>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Qué necesitamos para cotizar</h2>
+    <div class="cards" style="margin-top:10px">
+      <article class="card"><h3>Recibo de la luz</h3><p>De la zona común, el último o los tres últimos. De ahí salen la tarifa por kWh, el operador de red y la capacidad disponible.</p></article>
+      <article class="card"><h3>Carros eléctricos</h3><p>Cuántos carros eléctricos hay hoy en la copropiedad o empresa, y cuántas personas han pedido un cargador.</p></article>
+      <article class="card"><h3>Fotos del sitio</h3><p>Del tablero de zonas comunes y del parqueadero donde iría el cargador, y si allí hay internet por cable o fibra.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="in cta">
+    <div>
+      <h2 style="margin:0">¿Su copropiedad o empresa quiere cargadores?</h2>
+      <p>Agendamos una visita técnica para revisar la acometida, el sitio y la conectividad, y le entregamos la propuesta con números reales.</p>
+    </div>
+    <a href="https://codi.com.co">Hablar con CODI</a>
+  </div>
+  <footer class="in" style="margin-top:28px">CODI Power es la línea de productos y servicios con aliados de CODI. Los cargadores se operan con Enchufe. Cifras de la calculadora: ejemplos aproximados, no son una oferta.</footer>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = v => '$' + Math.round(v).toLocaleString('es-CO');
+const num = v => Math.round(v).toLocaleString('es-CO');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let model = 1;
+const CAP = 1680;
+
+const M = ['Cargador','Conectividad (internet)','Software y app','Pasarela de pagos','Instalación eléctrica y medidor chismoso','Operación y soporte','Sitio y conexión eléctrica','Energía consumida','Ingreso por la venta de kWh'];
+const W = {n:'CODI Power',p:'Copropiedad',r:'Residente'};
+const rows = [
+  ['n','p','r'],['n','n','n'],['n','n','n'],['n','n','n'],['n','n','r'],['n','n','n'],['p','p','p'],
+  ['n · la reembolsamos','p · la cobra en la venta','r · al costo, por CODI'],['n','p','—']
+];
+$('matrix').innerHTML = M.map((m,i) => '<tr><td>'+esc(m)+'</td>' + rows[i].map(c => {
+  if (c === '—') return '<td>—</td>';
+  const k = c[0], extra = c.slice(4);
+  return '<td><span class="who '+k+'">'+W[k]+'</span>'+(extra?'<br><span class="note">'+esc(extra)+'</span>':'')+'</td>';
+}).join('') + '</tr>').join('');
+
+const ico = {
+  meter:'<rect x="10" y="6" width="36" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="16" y="13" width="24" height="12" rx="2" fill="var(--y)"/><circle cx="28" cy="38" r="5" fill="currentColor"/>',
+  plug:'<path d="M20 6v12M36 6v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M14 18h28v8a14 14 0 0 1-28 0z" fill="var(--g)"/><path d="M28 40v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  car:'<path d="M8 34l6-14a6 6 0 0 1 6-4h16a6 6 0 0 1 6 4l6 14v10H8z" fill="var(--g)"/><circle cx="17" cy="44" r="5" fill="currentColor"/><circle cx="39" cy="44" r="5" fill="currentColor"/><path d="M29 20l-5 9h6l-4 8" stroke="var(--y)" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  phone:'<rect x="16" y="4" width="24" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="21" y="12" width="14" height="22" rx="2" fill="var(--y)"/><circle cx="28" cy="44" r="2.5" fill="currentColor"/>',
+  bill:'<path d="M12 6h32v44l-5-4-5 4-6-4-6 4-5-4-5 4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M19 18h18M19 26h18M19 34h10" stroke="var(--g)" stroke-width="3" stroke-linecap="round"/>'
+};
+const steps = [
+  ['meter','Nos conectamos a la zona común','Tomamos la energía del tablero de zonas comunes y ponemos un submedidor (medidor chismoso) que cuenta cada kWh.'],
+  ['plug','Instalamos y conectamos','Cargador, internet por cable o fibra, software y pasarela de pagos. Todo por cuenta de CODI Power y Enchufe.'],
+  ['phone','El conductor carga y paga','Inicia la carga desde la app y paga por kWh. La copropiedad no maneja dinero ni reclamos.'],
+  ['bill','Devolvemos la energía','Cada mes el medidor y el software dicen cuántos kWh se cargaron, y le pagamos a la copropiedad ese consumo.']
+];
+$('flow').innerHTML = steps.map(s => '<div class="st"><svg viewBox="0 0 56 56" aria-hidden="true">'+ico[s[0]]+'</svg><b>'+esc(s[1])+'</b><p>'+esc(s[2])+'</p></div>').join('');
+
+function v(id){ const x = parseFloat($(id).value); return isFinite(x) && x > 0 ? x : 0; }
+
+function draw(){
+  document.querySelectorAll('.models button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === model)));
+  document.querySelectorAll('[data-for]').forEach(f => f.hidden = !f.dataset.for.includes(String(model)));
+
+  const veh = v('veh'), km = v('km'), cons = v('cons'), tar = v('tar'), pre = v('pre');
+  const kwhVeh = km * cons / 100, kwh = veh * kwhVeh;
+  const gasVeh = v('kmg') ? km / v('kmg') * v('gal') : 0;
+  let big = [], seg = [], cap = '', verdict = '', sub = '', perVeh;
+
+  if (model === 1) {
+    const part = Math.min(v('part'),100), venta = kwh * pre, energia = kwh * tar, partic = venta * part / 100;
+    perVeh = kwhVeh * pre;
+    sub = 'Lo que paga cada conductor por kWh se reparte así.';
+    big = [[num(kwh)+' kWh','cargados en el mes'],[fmt(energia + partic),'recibe la copropiedad'],['$0','invierte la copropiedad','y']];
+    seg = [['Energía devuelta a la copropiedad',energia,'--s1'],['Participación copropiedad',partic,'--s3'],['Equipo, operación y plataforma',Math.max(venta-energia-partic,0),'--s2']];
+    verdict = 'La copropiedad no pone un peso: recupera toda la energía' + (part ? ' y gana ' + fmt(partic) + ' al mes.' : ' y ofrece el servicio a sus residentes.');
+  } else if (model === 2) {
+    const n = v('n'), venta = kwh * pre, energia = kwh * tar, fee = venta * Math.min(v('fee'),100) / 100, neto = venta - energia - fee, inv = v('inv') + Math.max(n - 1, 0) * v('inv2');
+    perVeh = kwhVeh * pre;
+    sub = 'La venta de energía es de la copropiedad.';
+    const meses = neto > 0 ? Math.ceil(inv / neto) : null;
+    big = [[num(kwh)+' kWh','cargados en el mes'],[fmt(neto),'utilidad neta al mes'],[meses ? meses + ' meses' : 'No se recupera','para recuperar ' + fmt(inv),'y']];
+    seg = [['Energía (factura de la zona común)',energia,'--s4'],['Operación CODI Power + Enchufe',fee,'--s2'],['Utilidad de la copropiedad',Math.max(neto,0),'--s1']];
+    verdict = neto > 0 ? 'Con ' + num(veh) + ' vehículos la inversión se paga en ' + (meses > 24 ? (meses/12).toFixed(1).replace('.',',') + ' años.' : meses + ' meses.') : 'Con este precio la venta no cubre la energía y la operación: suba el precio al conductor o el número de vehículos.';
+  } else {
+    const feer = v('feer'), energia = kwhVeh * tar, costo = energia + feer, ahorroMes = gasVeh - costo;
+    perVeh = costo;
+    sub = 'Para un residente con cargador en su parqueadero.';
+    const meses = ahorroMes > 0 ? Math.ceil(v('invr') / ahorroMes) : null;
+    big = [[num(kwhVeh)+' kWh','carga al mes'],[fmt(costo),'paga en su administración'],[meses ? meses + ' meses' : '—','paga el cargador con el ahorro','y']];
+    seg = [['Energía al costo',energia,'--s1'],['Medición y cobro',feer,'--s2'],['Ahorro frente a gasolina',Math.max(ahorroMes,0),'--s3']];
+    verdict = ahorroMes > 0 ? 'Gasta ' + fmt(costo) + ' en vez de ' + fmt(gasVeh) + ' en gasolina: ahorra ' + fmt(ahorroMes) + ' al mes.' : 'Con estos valores no hay ahorro frente a la gasolina.';
+  }
+
+  if (model !== 3) {
+    const n = v('n') || 1, cupo = n * CAP, uso = cupo ? kwh / cupo : 0;
+    cap = '<div class="legend" style="grid-template-columns:minmax(0,1fr) auto"><span>Uso de ' + num(n) + ' cargador' + (n === 1 ? '' : 'es') + '</span><span class="v">' + Math.round(uso*100) + ' %</span></div>' +
+      '<div class="meter" style="margin-top:6px"><i style="width:' + Math.min(uso*100,100) + '%;background:' + (uso > 1 ? 'var(--red)' : 'var(--g)') + '"></i></div>' +
+      (uso > 1 ? '<p class="warn">Se necesitan al menos ' + Math.ceil(kwh / CAP) + ' cargadores para esta demanda.</p>' : '') +
+      '<p class="note">Cada conductor paga ' + fmt(perVeh) + ' al mes en vez de ' + fmt(gasVeh) + ' en gasolina: ahorra ' + fmt(Math.max(gasVeh - perVeh, 0)) + '.</p>';
+  }
+
+  $('rsub').textContent = sub;
+  $('big').innerHTML = big.map(b => '<div' + (b[2] ? ' class="y"' : '') + '><b>' + esc(b[0]) + '</b><span>' + esc(b[1]) + '</span></div>').join('');
+  const tot = seg.reduce((a,s) => a + s[1], 0) || 1;
+  $('bar').innerHTML = seg.map(s => '<i title="' + esc(s[0]) + '" style="width:' + (s[1]/tot*100) + '%;background:var(' + s[2] + ')"></i>').join('');
+  $('legend').innerHTML = seg.map(s => '<span class="sw" style="background:var(' + s[2] + ')"></span><span>' + esc(s[0]) + '</span><span class="v">' + fmt(s[1]) + '</span>').join('');
+  $('cap').innerHTML = cap;
+  $('verdict').textContent = verdict;
+}
+
+document.querySelectorAll('.models button').forEach(b => b.addEventListener('click', () => { model = +b.dataset.m; draw(); }));
+$('form').addEventListener('input', draw);
+draw();
+}
+</script>
+
+</body>
+</html>
